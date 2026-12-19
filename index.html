@@ -6,28 +6,77 @@
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
 		<link rel="stylesheet" href="assets/css/main.css" />
+		<style>
+			/* 两列等高与行对齐优化 */
+			.main-row {
+				display: flex;
+				flex-wrap: wrap;
+				align-items: stretch;
+			}
+			.main-row > div > section {
+				height: 100%;
+				padding-right: 1.5em;
+			}
+			.main-row h2 {
+				margin-bottom: 1em;
+			}
+			.main-row ul.link-list {
+				margin: 0;
+				padding: 0;
+			}
+			.main-row ul.link-list li {
+				display: flex;
+				align-items: center;
+				min-height: 3.2em; /* 统一行高，确保左右两列每一行严格水平对齐 */
+				padding: 0.4em 0;
+				box-sizing: border-box;
+			}
+			.main-row ul.link-list li a {
+				display: inline-block;
+				width: 100%;
+				line-height: 1.5;
+			}
+			/* 移动端单列恢复默认间距 */
+			@media screen and (max-width: 980px) {
+				.main-row > div > section {
+					padding-right: 0;
+				}
+				.main-row ul.link-list li {
+					min-height: auto;
+					padding: 0.6em 0;
+				}
+			}
+		</style>
 	</head>
 	<body>
 		<div id="page-wrapper">
+
 			<!-- Header -->
 				<div id="header-wrapper">
 					<div class="container">
 						<div class="row">
-							<div class="col-10">
+							<div class="col-12">
+
 								<header id="header">
 									<h1><a href="index.html" id="logo">计算机科学导论</a></h1>
 									<nav id="nav">
 									</nav>
 								</header>
+
 							</div>
 						</div>
 					</div>
 				</div>
+
 			<!-- Main -->
 				<div id="main">
+
 					<div class="container">
+
 						<div class="row main-row">
-							<div class="col-5 col-10-medium">
+
+							<!-- 左列：主要知识点 -->
+							<div class="col-6 col-12-medium">
 								<section>
 									<h2>主要知识点</h2>
 									<ul class="link-list">
@@ -40,24 +89,26 @@
 									</ul>
 								</section>
 							</div>
-							<div class="col-5 col-10-medium imp-medium">
-								<section class="middle-content">
-									<h2> 习题解答</h2>
-								<ul class="link-list">
+
+							<!-- 右列：习题解答 -->
+							<div class="col-6 col-12-medium">
+								<section>
+									<h2>习题解答</h2>
+									<ul class="link-list">
 										<li><a href="onecolumn11.html">第一章：习题解析</a></li>
 										<li><a href="onecolumn22.html">第二章：习题解析</a></li>
 										<li><a href="onecolumnc31.html">第三章：习题解析</a></li>
-										<li><a href="*"></a></li>
-										<li><a href="*"></a></li>
+										<li><a href="#">&nbsp;</a></li>
+										<li><a href="#">&nbsp;</a></li>
 										<li><a href="onecolumnc61.html">第六章：习题解析</a></li>
-							
 									</ul>
 								</section>
 							</div>
-						
-							</div>
+
 						</div>
+
 					</div>
+
 				</div>
 
 			<!-- Footer -->
@@ -65,22 +116,18 @@
 					<div class="container">
 						<div class="row">
 							<div class="col-8 col-12-medium">
+
 								<section>
 									<h2>尽信书，则不如无书----孟子</h2>
 									<div>
 										<div class="row">
 											<div class="col-3 col-6-medium col-12-small">
-												
 											</div>
 											<div class="col-3 col-6-medium col-12-small">
-											
 											</div>
 											<div class="col-3 col-6-medium col-12-small">
-												
-												</ul>
 											</div>
 											<div class="col-3 col-6-medium col-12-small">
-										
 											</div>
 										</div>
 									</div>
@@ -90,9 +137,7 @@
 							<div class="col-4 col-12-medium">
 
 								<section>
-									
 									<footer class="controls">
-									
 									</footer>
 								</section>
 
@@ -102,14 +147,12 @@
 							<div class="col-12">
 
 								<div id="copyright">
-									&copy; Untitled. All rights reserved. | Design: <a href="*">HTML5 UP</a>
+									&copy; All rights reserved. | Design: <a href="http://csai.top">Introdution to CS</a>
 								</div>
-
 							</div>
 						</div>
 					</div>
 				</div>
-
 		</div>
 
 		<!-- Scripts -->
